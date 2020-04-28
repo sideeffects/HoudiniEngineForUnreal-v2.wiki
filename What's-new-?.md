@@ -1,6 +1,6 @@
 Here's a detailed list of the changes and new features available in the Alpha:
 
-Core:
+# Core:
 
 New and redesigned core architecture, more modular and lightweight.
 
@@ -12,7 +12,7 @@ This removes the need to bake HDA before packaging a game.
 
 The plugin now relies exclusively on native, UProperties based serialization, so operations like cut and paste, move between level, duplicate etc.. do not have exhibit any of the issues that version 1 had.
 
-Outputs:
+# Outputs:
 
 - Static Mesh creation time has been optimized and now uses Mesh Descriptions.
 - You can decide to use an even faster Proxy Mesh generation while editing the HDA.
@@ -27,7 +27,7 @@ Outputs:
 - Instancers can now have a position offset per instance override variation.
 - Material overrides and generic uproperty attributes can be applied on the instancer,  or per instance (when using mesh split instancers)
 
-Inputs:
+# Inputs:
 
 - World Inputs:
   - Colliders on Static Meshes can be imported as group geometry when "Export colliders" is enabled.
@@ -42,7 +42,8 @@ Inputs:
   - A single curve inputs can now create and import any number of curves.
   - You can Alt-click on a curve input or editable curve to create new points.
 
-Parameters:
+# Parameters:
+
   - HDA parameters and inputs editing now support multi-selection.
   - Folder UI (tabs, collapsible) has been improved.
   - Ramps UI has been improved, and it is now easy to turn off auto-update while editing them.
@@ -55,6 +56,7 @@ Parameters:
   - Multiline strings, Column Labels are now supported.
    
 
-General:
+# General:
+
 - bgeo/bgeo.sc files can be imported natively in the content browser.
 - Added a new Houdini Engine entry in the main menu bar.
