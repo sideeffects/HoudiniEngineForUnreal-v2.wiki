@@ -21,6 +21,11 @@ Outputs:
 - World composition support (early stage):
   Tiled heightfields can now be imported as multiple landscapes in separate levels and added to World Composition.
   World composition support will be fleshed out further alongside the PDG support.
+- Instancers Components are only created if the number of instances exceeds one.
+  If an  instancer only has one instance, a StaticMeshComponent is created instead.
+  This is especially usefull if using packed primitives to split geometry.
+- Instancers can now have a position offset per instance override variation.
+- Material overrides and generic uproperty attributes can be applied on the instancer,  or per instance (when using mesh split instancers)
 
 Inputs:
 
@@ -32,7 +37,7 @@ Inputs:
   - World inputs can now import data from all supported input objects (landscape, houdini asset actors..)
   - World inputs can now import data from an actor placed in a different level than the Houdini Asset Actor's.
   - World inputs now only update the actors that have been modified (version 1 updated all the selection)
-
+  - Added buttons to select all / clear the current selection.
 - Curve Inputs:
   - A single curve inputs can now create and import any number of curves.
   - You can Alt-click on a curve input or editable curve to create new points.
@@ -50,5 +55,6 @@ Parameters:
   - Multiline strings, Column Labels are now supported.
    
 
-Import:
+General:
 - bgeo/bgeo.sc files can be imported natively in the content browser.
+- Added a new Houdini Engine entry in the main menu bar.
