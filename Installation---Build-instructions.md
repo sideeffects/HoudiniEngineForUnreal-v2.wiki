@@ -1,6 +1,6 @@
 # Installing the plugin
 
-01. Download the pre-built binaries of the plugin in the "Releases" section of this repository. 
+01. Download the pre-built binaries of the plugin in the [Releases](https://github.com/sideeffects/HoudiniEngineForUnreal-v2/releases) section of this repository. 
     	
 01. Extract the "HoudiniEngine" folder in the release to the "Plugins/Runtime" folder of Unreal.
     You can install the plugin either directly in the engine folder (in "Engine/Plugins/Runtime/HoudiniEngine") or in your project folder (in "Plugins/Runtime/HoudiniEngine").
