@@ -2,15 +2,13 @@ Here's a detailed list of the changes and new features available in the Alpha:
 
 # Core:
 
-New and redesigned core architecture, more modular and lightweight.
+- New and redesigned core architecture, more modular and lightweight:
 
 The plugin now uses 3 modules: HoudiniEngine, HoudiniEngineEditor and HoudiniEngineRuntime.
 
-All the Houdini Engine/HAPI logic is now Editor-only and contained in the "HoudiniEngine" module. All the custom runtime components and actors used by the plugin now simply acts as data-holders, and are processed by the HoudiniEngine modules.
+All the Houdini Engine/HAPI logic is now Editor-only and contained in the "HoudiniEngine" module. All the custom runtime components and actors used by the plugin now simply acts as data-holders, and are processed by the HoudiniEngine modules, removing the need to bake HDA before packaging a game.
 
-This removes the need to bake HDA before packaging a game.
-
-The plugin now relies exclusively on native, UProperties based serialization, so operations like cut and paste, move between level, duplicate etc.. do not have exhibit any of the issues that version 1 had.
+- The plugin now relies exclusively on native, UProperties based serialization, so operations like cut and paste, move between level, duplicate etc.. do not exhibit any of the issues that version 1 had with those operations.
 
 # Outputs:
 
