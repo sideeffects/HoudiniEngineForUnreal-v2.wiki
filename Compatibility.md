@@ -1,7 +1,6 @@
-Currently, the Alpha1 release of V2 has binaries that have been built for UE4.24.3 and Houdini 18.0.416.
+Currently, the Alpha3 release of V2 has binaries that have been built for UE4.25, UE4.24 and are linked with the latest Houdini 18 production build, H18.0.499.
 
-Source code for the plugin is available on this repository for UE4.24, and the master branch of Unreal (4.26).
-Binaries and source code for UE4.25 will be added soon to this repo.
+Source code for the plugin is also available on this repository for UE4.23, and the master branch of Unreal (4.26).
 
 It is important to note that Version 2 is not backward compatible with version 1 of the Houdini Engine for Unreal plugin.
 
