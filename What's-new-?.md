@@ -5,11 +5,11 @@ Here's a detailed list of the changes and new features available in the Alpha:
 
 - New and redesigned core architecture, more modular and lightweight:
 
-The plugin now uses 3 modules: HoudiniEngine, HoudiniEngineEditor and HoudiniEngineRuntime.
+The plugin now uses 3 modules: HoudiniEngine, HoudiniEngineEditor, and HoudiniEngineRuntime.
 
 All the Houdini Engine/HAPI logic is now Editor-only and contained in the "HoudiniEngine" module. All the custom runtime components and actors used by the plugin now simply acts as data-holders, and are processed by the HoudiniEngine modules, removing the need to bake HDA before packaging a game.
 
-- The plugin now relies exclusively on native, UProperties based serialization, so operations like cut and paste, move between level, duplicate etc.. do not exhibit any of the issues that version 1 had with those operations.
+- The plugin now relies exclusively on native, UProperties based serialization, so operations like cut and paste, move between level, duplicate, etc.. do not exhibit any of the issues that version 1 had with those operations.
 
 
 # Outputs:
@@ -17,10 +17,10 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
 - Static Mesh creation time has been optimized and now uses Mesh Descriptions.
 - You can decide to use an even faster Proxy Mesh generation while editing the HDA.
   The ProxyMeshes can be automatically refined to Static Mesh, either on a timer, when saving/playing the level, or manually.
-  To enable them, tick "Enable Proxy Mesh" in the projects settings.
+  To enable them, tick "Enable Proxy Mesh" in the project settings.
 - Instancers Components are only created if the number of instances exceeds one.
-  If an  instancer only has one instance, a StaticMeshComponent is created instead.
-  This is especially usefull if using packed primitives to split geometry.
+  If an instance only has one instance, a StaticMeshComponent is created instead.
+  This is especially useful if using packed primitives to split geometry.
 - Instancers can now have a position offset per instance override variation.
 - Material overrides and generic uproperty attributes can be applied on the instancer,  or per instance (when using mesh split instancers)
 - Added support for landscape material/hole material in the output details:
@@ -60,9 +60,9 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
 - World Inputs:
   - Colliders on Static Meshes can be imported as group geometry when "Export colliders" is enabled.
   - World inputs can now read data from brushes.
-  - Instancers and Foliage actors are now imported as packed primitives instead of merged, indiviudal meshes.
+  - Instancers and Foliage actors are now imported as packed primitives instead of merged, individual meshes.
   -  World inputs have an improved bound selector mode, that lets them send all the actors and objects contained in the bounds of the selected object.
-  - World inputs can now import data from all supported input objects (landscape, houdini asset actors..)
+  - World inputs can now import data from all supported input objects (landscape, Houdini asset actors..)
   - World inputs can now import data from an actor placed in a different level than the Houdini Asset Actor's.
   - World inputs now only update the actors that have been modified (version 1 updated all the selection)
   - Added buttons to select all / clear the current selection.
@@ -89,7 +89,7 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
   This is especially useful for when using unreal_instance / unreal_material attributes.
 - Similarly, String parameters can be turned into an asset picker, that sets the string value to the asset's reference.
   To do so, add the "unreal_ref" tag (with the value set to 1) to the string param. 
-- When using a string parameter as an actor picker by using the unreal_ref, it is now possible to filter the classes displayed by the actor picker by using the "unreal_ref_class" tag, and setting the tags value to the desired class (ie StaticMesh).
+- When using a string parameter as an actor picker by using the unreal_ref, it is now possible to filter the classes displayed by the actor picker by using the "unreal_ref_class" tag, and setting the value of the tag to the desired class (ie StaticMesh).
 - Support for File parameters has been improved (custom extension, directory, new file...)
 - Multiline strings, Column Labels are now supported.
 - Added support for Button Strip parameters.
@@ -133,9 +133,10 @@ Those filters can be modified or disabled in the PDG Asset Link UI.
 
 When cooking the PDG Graph, the PDG Asset Link will automatically import Work Items output files that have successfully cooked on the TOP Output Nodes.
 The results are loaded on actors that reproduce the PDG Graph's hierarchy:
-TOP NETWORK
-- TOP NODE
-  - WorkItem Output File
+
+- TOP NETWORK
+  - TOP NODE
+    - WorkItem Output File
 
 Despite not being attached to the HDA, it is important to note that "Cooked" PDG results are still considered temporary, like normal HDA outputs would, and are still owned by the Houdini Asset Actor until baked.
 This means that dirtying or changing the PDG asset can potentially destroy or update them, and destroying the Houdini Actor will also destroy them.
