@@ -1,4 +1,4 @@
-Here's a detailed list of the changes and new features available in the Alpha:
+Here's a detailed list of the changes and new features available in Alpha3:
 
 
 # Core:
