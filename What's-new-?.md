@@ -100,18 +100,20 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
 
 - bgeo/bgeo.sc files can be imported natively in the content browser.
 - Added a new Houdini Engine entry in the main menu bar.
-- Added support for SessionSync:
-  - Added a new menu command to open Houdini in Session Sync mode and directly connect to it.
-    Connection is handled by an async task, that connects as soon as the SessionSync session is available.
-  - We only launch Houdini in Session Sync mode if it's not already running.
-    If we've previously started Houdini in SessionSync, we just reconnect to the existing process
-  - Added SessionSync default settings:
-    - SyncWithHoudiniCook: when enabled and connected to a Session Sync session,
-      Unreal will update after a change has been made in Houdini.
-    - CookUsingHoudiniTime: controls if the plugin should use the Houdini timeline time when cooking.
-  - SessionSync features are only enabled if we're connected to a SessionSync session.
-    Auto-started session (using HARS) ignore SessionSync features.
-  - Added menu entry to close the current Houdini Session Sync.
+
+
+# Houdini Engine Session Sync:
+
+Session Sync allows the plugin to connect to a session of Houdini Engine running inside Houdini.
+The state of Houdini Engine can then be viewed in Houdini while working with the plugin in Unreal, and changes on either end, whether in Unreal via the plugin or in Houdini via its various interfaces, will be synchronized across so that both applications will be able to make changes and see the same results.
+
+- Added a new menu command to open Houdini in Session Sync mode and directly connect to it. Connection is handled by an async task, that connects as soon as the SessionSync session is available.
+- We only launch Houdini in Session Sync mode if it's not already running. If we've previously started Houdini in SessionSync, we just reconnect to the existing process.
+- Added SessionSync default settings:
+  - SyncWithHoudiniCook: when enabled and connected to a Session Sync session, Unreal will update after a change has been made in Houdini.
+  - CookUsingHoudiniTime: controls if the plugin should use the Houdini timeline time when cooking.
+- SessionSync features are only enabled if we're connected to a SessionSync session. Auto-started session (using HARS) ignore SessionSync features.
+- Added menu entry to close the current Houdini Session Sync.
 
 # PDG Asset Link:
 
