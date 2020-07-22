@@ -82,24 +82,24 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
 # Parameters:
 
 - HDA parameters and inputs editing now support multi-selection.
-- Folder UI (tabs, collapsible) has been improved.
+- Folder UI (tabs, radio, collapsible) has been improved.
 - Ramps UI has been improved, and it is now easy to turn off auto-update while editing them.
-- String parameters now support Drag&Drop.
+- String parameters now support Drag & Drop.
   When an asset is dropped on a string parameter, its value is automatically set to that asset reference. 
   This is especially useful for when using unreal_instance / unreal_material attributes.
 - Similarly, String parameters can be turned into an asset picker, that sets the string value to the asset's reference.
   To do so, add the "unreal_ref" tag (with the value set to 1) to the string param. 
 - When using a string parameter as an actor picker by using the unreal_ref, it is now possible to filter the classes displayed by the actor picker by using the "unreal_ref_class" tag, and setting the value of the tag to the desired class (ie StaticMesh).
 - Support for File parameters has been improved (custom extension, directory, new file...)
-- Multiline strings, Column Labels are now supported.
-- Added support for Button Strip parameters.
+- Multi-line strings, Column Labels, Button Strip, Log Integer and Float parameters are now supported.
 - Added default values to parameters/revert to default support per parameter.
   The "Revert" arrow and "Reset Parameters" buttons are now only enabled/visible when there are non-default parameters.
 
+
 # General:
 
-- bgeo/bgeo.sc files can be imported natively in the content browser.
-- Added a new Houdini Engine entry in the main menu bar.
+- The plugin's UI has been completely revamped, a new Houdini Engine menu has been added to the editor.
+- bgeo/bgeo.sc files can be imported natively in the content browser (Mesh and instancers).
 
 
 # Houdini Engine Session Sync:
