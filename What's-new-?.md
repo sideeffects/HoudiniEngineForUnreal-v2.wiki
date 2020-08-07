@@ -51,6 +51,10 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
   When baking, this allows the user to specify the path to a level where the baked Actors will go.
   If the level doesn't exist, then the level and its package will be created.
   This allows moving meshes and instancers to the appropriate levels when using PDG and/or World Composition.
+- Attribute and packed primitives instancers can now be split using attribute values.
+  The name of the attribute used to split the instancers can be set via the "unreal_split_attr" attribute (string).
+  The specified attributes values will then be used to create multiple instancers instead of one (currently, only int attributes are supported).
+  ie: setting the "unreal_split_attr value" to "tile" will create a separate instancer for each value of the "tile" attribute.
 
 
 # Inputs:
@@ -161,6 +165,16 @@ The following attributes can be used on the HF to control World Composition baki
 - When generating landscape streaming proxies, the "unreal_landscape_shared_actor_name" primitive, int attribute can be used to specify the name of the common, shared landscape actor that controls all the streaming proxies.
 - "unreal_landscape_layer_min" and "unreal_landscape_layer_max" can be used to specify the min and max values to be used when converting HeightField masks or height values.
 
+When mixing heightfield tiles and instancers/meshes in the same hda, the "unreal_level_path" attribute can be used to control the sub-levels that will be used for baking the landscapes, but also for the instancers and meshes as well.
+In order to do that properly, you'll likely need to split the instancers, for example, using the tile number of the tile they were scattered on.
+- promote/copy the "tile" attribute from the heightfield to the instances.
+- after merging all the outputs, indicate that you want to split the instancers with the tile attribute by setting the "unreal_split_attr" attribute to "tile".
+- finally set the "unreal_level_path" for both the HF and instancers to something that uses the tile output token:
+  ie: "{world}/Landscape/Tile{tile}"
+
+note: In some cases, like when using point instancers (unreal_instance), you may need to promote the "tile" and "unreal_level_path" attributes on the Heightfield to points as well, due to the mismatch caused by the attributes being stored on points for the instances.
+
+
 
 # Output attributes
 
@@ -179,7 +193,7 @@ This s a list of some of the currently supported attribute tokens:
 {pdg_topnet_name} - Name of the TOP Network that generated the output.
 {pdg_topnode_name} - Name of the TOP Node that generated the output.
 {pdg_workitem_index} - Index of the WorkItem that generated the output.
-{tile_i}- Tile number, available on tiled Heightfields.
+{tile}- Tile number, available on tiled Heightfields.
 
 {geo_id} - ID of the geo node used by HAPI to create the result.
 {part_id} - ID of the Part that created the output.
@@ -187,6 +201,6 @@ This s a list of some of the currently supported attribute tokens:
 
 Some examples:
 
-unreal_level_path  = "{world}/Landscape/Tile{tile_i}"
+unreal_level_path  = "{world}/Landscape/Tile{tile}"
 unreal_output_name = "{hda_actor_name}_PurplePlants_{geo_id}_{part_id}"
 unreal_level_path  = "{out}/{hda_name}/{guid}/PurplePlants/{geo_id}/{part_id}"
