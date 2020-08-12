@@ -53,9 +53,10 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
   This allows moving meshes and instancers to the appropriate levels when using PDG and/or World Composition.
 - Attribute and packed primitives instancers can now be split using attribute values.
   The name of the attribute used to split the instancers can be set via the "unreal_split_attr" attribute (string).
-  The specified attributes values will then be used to create multiple instancers instead of one (currently, only int attributes are supported).
+  The specified attributes values will then be used to create multiple instancers instead of one.
   ie: setting the "unreal_split_attr value" to "tile" will create a separate instancer for each value of the "tile" attribute.
-
+- Added support for forcing the creation of Hierarchical Instanced Static Mesh Components when instancing.
+  To do so, simply add the "unreal_hierarchical_instancer" (value 1) to the instancer.
 
 # Inputs:
 
@@ -118,6 +119,10 @@ The state of Houdini Engine can then be viewed in Houdini while working with the
   - CookUsingHoudiniTime: controls if the plugin should use the Houdini timeline time when cooking.
 - SessionSync features are only enabled if we're connected to a SessionSync session. Auto-started session (using HARS) ignore SessionSync features.
 - Added menu entry to close the current Houdini Session Sync.
+- Viewport Sync: When using session sync, you can choose to sync the houdini and unreal viewport via the Viewport Sync menu.
+  It will let you choose wether you want to sync both viewport, to only sync one of them (unreal's or  houdini's) , or none.
+  (Viewport Sync is still currently a Work In Progress)
+
 
 # PDG Asset Link:
 
