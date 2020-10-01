@@ -1,4 +1,4 @@
-Here's a detailed list of the changes and new features available in Alpha3:
+Here's a detailed list of the changes and new features available in Beta1:
 
 
 # Core:
@@ -57,6 +57,10 @@ All the Houdini Engine/HAPI logic is now Editor-only and contained in the "Houdi
   ie: setting the "unreal_split_attr value" to "tile" will create a separate instancer for each value of the "tile" attribute.
 - Added support for forcing the creation of Hierarchical Instanced Static Mesh Components when instancing.
   To do so, simply add the "unreal_hierarchical_instancer" (value 1) to the instancer.
+- Added support for outputting Curves to Spline Components.
+  To do so, curves in the HDA need to be marked using the "unreal_output_curve" primitive attribute (value set to 1).
+  You can also control if you want the spline to be linear/closed using the "unreal_output_curve_linear" and "unreal_output_curve_closed" primitive attributes respectively.
+
 
 # Inputs:
 
@@ -120,8 +124,21 @@ The state of Houdini Engine can then be viewed in Houdini while working with the
 - SessionSync features are only enabled if we're connected to a SessionSync session. Auto-started session (using HARS) ignore SessionSync features.
 - Added menu entry to close the current Houdini Session Sync.
 - Viewport Sync: When using session sync, you can choose to sync the houdini and unreal viewport via the Viewport Sync menu.
-  It will let you choose wether you want to sync both viewport, to only sync one of them (unreal's or  houdini's) , or none.
+  It will let you choose whether you want to sync both viewport, to only sync one of them (unreal's or  houdini's) , or none.
   (Viewport Sync is still currently a Work In Progress)
+
+
+# Blueprint Support:
+
+As of Beta1, it is now possible to use Houdini Asset Components in the Blueprint Editor.
+This lets you preset and use Houdini Digital Assets in Blueprint Actors.
+Changing parameters on the Houdini Asset will automatically update all placed instances of that Blueprint.
+
+After adding the Houdini Asset Component, the Houdini Asset it uses can be selected in the details panel.
+This will cook the HDA, and display its parameters interface.
+
+Currently, only Static mesh and Instancer outputs are supported, and only geometry inputs are available when using HDAs in the BP Editor.
+This will be improved upon in subsequent releases of the plugin.
 
 
 # PDG Asset Link:
@@ -153,8 +170,13 @@ This means that dirtying or changing the PDG asset can potentially destroy or up
 The PDG Asset Link has its own "bake" section, which gives more control in deciding what/how the PDG graph's results are baked. 
 You can choose whether to bake all outputs, only the selected top network, or selected TOP node. You can decide if you want to replace existing assets and actors created from a previous bake or create new ones...
 
-In this current Alpha, these work items output files are NOT loaded asynchronously.
-Asynchronous loading of PDG output files will be added to the plugin in later updates.
+As of the v2 beta, the PDG Asset Link now has the ability to use an asynchronous importer commandlet to import Work Item outputs once they are ready.
+
+The commandlet communicates with the PDG Asset Link via a message bus, and automatically imports the BGEO files from output work items, creating uassets.
+After a successful import, the commandlet then notifies the PDG asset link which will then instantiate the uasset in the level.
+
+Asynchronous import can be enabled/started/stopped via the "Work Item Import Settings" entry in the Houdini Engine menu.
+The PDG Asset Link will display the status of the async importer in its details UI when using it.
 
 
 # World Composition:
@@ -209,3 +231,23 @@ Some examples:
 unreal_level_path  = "{world}/Landscape/Tile{tile}"
 unreal_output_name = "{hda_actor_name}_PurplePlants_{geo_id}_{part_id}"
 unreal_level_path  = "{out}/{hda_name}/{guid}/PurplePlants/{geo_id}/{part_id}"
+
+
+# BGEO Import Commandlet:
+
+The commandlet that is used for Asynchronous import of a PDG Graph's work item outputs can also be used independently, to automatically import BGEO files to an unreal project.
+
+The -watch=<path> command-line argument can be used to place the commandlet into directory watching mode.
+
+The BGEO import commandlet supports importing to bake path, by reading the "unreal_bake_folder" and "unreal_output_name" name attributes when in "bake" mode.
+
+- To watch a directory for new files and import them as uassets to the HoudiniEngine temporary path: 
+    <editor_exe> <uproject file path or project name> -run=HoudiniGeoImport -watch=<path>
+- To watch a directory for new files and import them as uassets to bake paths (respecting "unreal_bake_folder" and "unreal_output_name"): 
+    <editor_exe> <uproject file path or project name> -run=HoudiniGeoImport -bake -watch=<path>
+- To import a single .bgeo file as a uasset to the HoudiniEngine temporary path: 
+    <editor_exe> <uproject file path or project name> -run=HoudiniGeoImport <path to bgeo file>
+- To import a single .bgeo file as a uasset to the bake path (respecting "unreal_bake_folder" and "unreal_output_name"): 
+    <editor_exe> <uproject file path or project name> -run=HoudiniGeoImport -bake <path to bgeo file>
+- To display/log the help:
+    <editor_exe> <uproject file path or project name> -run=HoudiniGeoImport -help
